@@ -1,0 +1,336 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url(img/background1.jpg);
+    background-position: center;
+    background-size: cover;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: clamp(10px, 2vw, 40px);
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: min(90vw, 1400px);
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.valentines-day-card {
+    position: relative;
+    width: clamp(280px, 80vw, 500px);
+    height: clamp(180px, 48vw, 300px);
+    background-color: #ff8fa3;
+    overflow: hidden;
+    border: clamp(5px, 1.5vw, 10px) solid white;
+    border-radius: clamp(8px, 2vw, 10px);
+    box-shadow: 0 0 clamp(5px, 2vw, 10px) rgba(0, 0, 0, .4);
+    margin: 0 auto;
+}
+
+.valentines-day-card::before {
+    content: "";
+    position: absolute;
+    background-color: #ffb3c1;
+    width: clamp(60px, 15vw, 100px);
+    height: clamp(60px, 15vw, 100px);
+    border-radius: 50%;
+    top: clamp(90px, 46%, 140px);
+    left: clamp(-20px, -5%, -25px);
+    box-shadow: 
+        clamp(40px, 12%, 60px) clamp(12px, 6%, 20px) #ffb3c1,
+        clamp(85px, 26%, 130px) clamp(6px, 3%, 10px) #ffb3c1,
+        clamp(130px, 38%, 190px) clamp(12px, 6%, 20px) #ffb3c1,
+        clamp(180px, 52%, 260px) clamp(-4px, -1%, -5px) #ffb3c1,
+        clamp(230px, 68%, 340px) clamp(12px, 6%, 20px) #ffb3c1,
+        clamp(260px, 76%, 380px) clamp(12px, 6%, 20px) #ffb3c1;
+}
+
+.valentines-day-card::after {
+    content: "";
+    position: absolute;
+    background-color: #ffccd5;
+    width: clamp(60px, 15vw, 100px);
+    height: clamp(60px, 15vw, 100px);
+    border-radius: 50%;
+    top: clamp(110px, 53%, 160px);
+    left: clamp(-30px, -8%, -40px);
+    box-shadow: 
+        clamp(35px, 10%, 50px) clamp(12px, 6%, 20px) #ffccd5,
+        clamp(80px, 24%, 120px) clamp(25px, 13%, 40px) #ffccd5,
+        clamp(135px, 40%, 200px) clamp(10px, 5%, 15px) #ffccd5,
+        clamp(180px, 52%, 260px) clamp(20px, 10%, 30px) #ffccd5,
+        clamp(230px, 66%, 330px) clamp(20px, 10%, 30px) #ffccd5,
+        clamp(260px, 76%, 380px) clamp(6px, 3%, 10px) #ffccd5,
+        clamp(300px, 90%, 450px) clamp(12px, 6%, 20px) #ffccd5;
+}
+
+.clouds {
+    position: absolute;
+    width: clamp(60px, 15vw, 100px);
+    height: clamp(60px, 15vw, 100px);
+    border-radius: 50%;
+    z-index: 5;
+    top: clamp(140px, 70%, 210px);
+    left: clamp(-15px, -4%, -20px);
+    background-color: #fff0f3;
+    box-shadow: 
+        clamp(35px, 11%, 55px) clamp(20px, 10%, 30px) #fff0f3,
+        clamp(80px, 25%, 125px) clamp(6px, 3%, 10px) #fff0f3,
+        clamp(115px, 35%, 175px) clamp(12px, 6%, 20px) #fff0f3,
+        clamp(165px, 50%, 250px) clamp(6px, 3%, 10px) #fff0f3,
+        clamp(215px, 64%, 320px) clamp(4px, 2%, 5px) #fff0f3,
+        clamp(255px, 76%, 380px) clamp(6px, 3%, 10px) #fff0f3,
+        clamp(300px, 90%, 450px) clamp(12px, 6%, 20px) #fff0f3;
+}
+
+.hearts {
+    position: absolute;
+    z-index: 2;
+}
+
+.heartOne {
+    position: absolute;
+    left: clamp(65px, 22%, 113px);
+    top: clamp(180px, 83%, 250px);
+    animation: up 4s linear forwards 1s;
+}
+
+.right-side::before, .right-side::after {
+    content: "";
+    position: absolute;
+    transform-origin: left;
+    animation: move 1s ease infinite;
+}
+
+.left-side::before, .left-side::after {
+    content: "";
+    position: absolute;
+    transform-origin: right;
+    animation: move 1s ease infinite;
+}
+
+@keyframes move {
+    0%, 100% {transform: rotateY(0);}
+    50% {transform: rotateY(-45deg);}
+}
+
+.right-side::before {
+    border-radius: 50% 50% 50% 0;
+    width: clamp(15px, 3vw, 21px);
+    height: clamp(14px, 3vw, 20px);
+    background-color: #c9184a;
+    left: -0.26px;
+}
+
+.right-side::after {
+    height: 0px;
+    width: 0px;
+    border-bottom: clamp(7px, 1.5vw, 10px) solid transparent;
+    border-left: clamp(11px, 2.2vw, 15px) solid #c9184a;
+    top: clamp(14px, 2.8vw, 19px);
+    left: -0.26px;
+}
+
+.left-side::before {
+    border-radius: 50% 50% 0 50%;
+    width: clamp(14px, 3vw, 20px);
+    height: clamp(14px, 3vw, 20px);
+    left: clamp(-17.7px, -3vw, -20.7px);
+    background-color: #ff4d6d;
+}
+
+.left-side::after {
+    height: 0;
+    width: 0;
+    left: clamp(-11px, -2.2vw, -15px);
+    border-bottom: clamp(7px, 1.5vw, 10px) solid transparent;
+    border-right: clamp(11px, 2.2vw, 15px) solid #ff4d6d;
+    top: clamp(14px, 2.8vw, 19px);
+}
+
+@keyframes up {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(clamp(-150px, -30vw, -200px));}
+}
+
+.heartTwo {
+    position: absolute;
+    left: clamp(180px, 54%, 270px);
+    top: clamp(165px, 77%, 230px);
+    animation: up 5s linear forwards 1.8s;
+}
+
+.heartThree {
+    position: absolute;
+    left: clamp(50px, 17%, 85px);
+    top: clamp(300px, 138%, 415px);
+    animation: up 5s linear forwards 3s;
+}
+
+.heartFour {
+    position: absolute;
+    left: clamp(210px, 64%, 320px);
+    top: clamp(280px, 127%, 380px);
+    animation: upTwo 9s linear infinite 3.5s;
+}
+
+@keyframes upTwo {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(clamp(-350px, -70vw, -450px));}
+}
+
+.heartFive {
+    position: absolute;
+    left: clamp(10px, 3%, 15px);
+    top: clamp(320px, 133%, 400px);
+    animation: upTwo 13s linear infinite 4.5s;
+}
+
+.wishesh {
+    font-family: 'Pacifico', cursive;
+    position: absolute;
+    color: #800f2f;
+    font-size: clamp(11px, 2.5vw, 20px);
+    line-height: 1.4;
+    text-align: center;
+    width: 90%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    font-weight: bold;
+    padding: clamp(5px, 2vw, 10px);
+}
+
+.toneel {
+    font-family: 'Pacifico', cursive;
+    position: absolute;
+    font-size: clamp(14px, 3vw, 25px);
+    color: #800f2f;
+    top: clamp(5px, 2vh, 20px);
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    line-height: 1.2;
+}
+
+.fromprajwal {
+    font-family: 'Pacifico', cursive;
+    position: absolute;
+    font-size: clamp(12px, 2.5vw, 25px);
+    color: #800f2f;
+    bottom: clamp(5px, 2vh, 20px);
+    right: clamp(5px, 2vw, 20px);
+    text-align: right;
+    line-height: 1.2;
+}
+
+.clickonheart {
+    font-family: 'Pacifico', cursive;
+    position: absolute;
+    font-size: clamp(12px, 2.5vw, 20px);
+    color: #800f2f;
+    bottom: clamp(40px, 8vh, 80px);
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.link {  
+    font-family: 'Pacifico', cursive;
+    position: absolute;
+    font-size: clamp(12px, 2.5vw, 20px);
+    color: #800f2f;
+    bottom: clamp(70px, 14vh, 120px);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.link img {
+    width: clamp(25px, 5vw, 40px);
+    height: clamp(25px, 5vw, 40px);
+    transition: transform 0.3s ease;
+}
+
+.link img:hover {
+    transform: scale(1.2);
+}
+
+.hover {
+    color: white;
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+}
+
+.wishesh:hover::before {
+    content: "Remember not to eat too much candy -- you're sweet enough already.";
+}
+
+.wishesh:hover span {
+    display: none;
+}
+
+/* Maintain aspect ratio on very small screens */
+@media screen and (max-width: 400px) {
+    .valentines-day-card {
+        height: clamp(180px, 60vw, 300px);
+    }
+}
+
+/* Landscape optimization for mobile */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    body {
+        padding: clamp(5px, 1vh, 20px);
+    }
+    
+    .container {
+        height: 85vh;
+    }
+    
+    .valentines-day-card {
+        height: clamp(150px, 70vh, 280px);
+    }
+    
+    .toneel {
+        top: clamp(3px, 1vh, 10px);
+        font-size: clamp(12px, 2.5vw, 20px);
+    }
+    
+    .fromprajwal {
+        bottom: clamp(3px, 1vh, 10px);
+        font-size: clamp(10px, 2vw, 18px);
+    }
+    
+    .clickonheart {
+        bottom: clamp(30px, 6vh, 60px);
+    }
+    
+    .link {
+        bottom: clamp(55px, 11vh, 100px);
+    }
+}
+
+/* Ultra-wide screen optimization */
+@media screen and (min-width: 1600px) {
+    .container {
+        max-width: 1200px;
+    }
+    
+    .valentines-day-card {
+        max-width: 500px;
+        height: 300px;
+    }
+}
